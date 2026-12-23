@@ -1,1 +1,0 @@
-# deviceprice.github.io
