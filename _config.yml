@@ -1,0 +1,16 @@
+title: "DevicePrice"
+description: "Mobile prices, smartphone specifications, launch dates and technology news."
+url: "https://deviceprice.github.io"
+baseurl: ""
+lang: "en"
+markdown: kramdown
+permalink: /:title/
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - wordpress-export.xml
+  - Gemfile
+  - Gemfile.lock

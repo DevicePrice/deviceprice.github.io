@@ -1,0 +1,32 @@
+---
+layout: default
+title: "Smartphone Prices, Specifications & Technology News"
+description: "Find smartphone prices, full specifications, launch dates, comparisons and technology news at DevicePrice."
+---
+<section class="hero">
+  <h1>Know your next device.</h1>
+  <p>Smartphone prices, full specifications, launch dates and comparisons — all in one place.</p>
+</section>
+<div class="section-heading"><h2>Latest Articles</h2><span class="post-meta">{{ site.posts | size }} articles</span></div>
+<input class="search-box" id="site-search" type="search" placeholder="Search smartphone articles..." aria-label="Search articles">
+<div class="post-grid" id="post-grid">
+{% for post in site.posts %}
+  <article class="post-card" data-search="{{ post.title | downcase | escape }} {{ post.categories | join: ' ' | downcase }}">
+    <div class="eyebrow">{% for category in post.categories %}{{ category }}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 145 }}</p>
+    <span class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</span>
+  </article>
+{% endfor %}
+</div>
+<p id="no-results" hidden>No matching articles found.</p>
+<script>
+document.getElementById('site-search').addEventListener('input',function(){
+ const q=this.value.toLowerCase().trim();let shown=0;
+ document.querySelectorAll('#post-grid .post-card').forEach(card=>{
+  const match=card.dataset.search.includes(q)||card.innerText.toLowerCase().includes(q);
+  card.hidden=!match;if(match)shown++;
+ });
+ document.getElementById('no-results').hidden=shown!==0;
+});
+</script>
