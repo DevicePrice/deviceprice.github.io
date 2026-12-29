@@ -1,250 +1,204 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>DevicePrice — Post Editor</title>
+<title>DevicePrice Admin</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dbe2ea;--blue:#2563eb;--blue2:#1d4ed8;--green:#15803d;--red:#b91c1c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:#111827;color:white;padding:22px max(20px,calc((100% - 1100px)/2))}
-header h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:#cbd5e1}
-main{max-width:1100px;margin:28px auto;padding:0 18px 50px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 4px 18px #0f172a08}
-h2{font-size:18px;margin:0 0 16px}.field{margin:0 0 15px}.field label{display:block;font-weight:650;margin-bottom:6px}
-input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:white}
-textarea{min-height:300px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
-input:focus,textarea:focus{outline:2px solid #93c5fd;border-color:var(--blue)}
-small,.hint{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer}
-button:hover{background:var(--blue2)}button.secondary{background:#e2e8f0;color:#172033}button.secondary:hover{background:#cbd5e1}
-button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.status{padding:12px;border-radius:8px;background:#eff6ff;color:#1e40af;margin-top:14px;white-space:pre-wrap;display:none}
-.status.error{background:#fef2f2;color:var(--red)}.status.success{background:#f0fdf4;color:var(--green)}
-.preview{border:1px solid var(--line);border-radius:9px;padding:16px;min-height:180px;overflow-wrap:anywhere}
-.preview img{max-width:100%;height:auto}.preview iframe{width:100%;aspect-ratio:16/9;border:0}
-#imagePreview{max-width:100%;max-height:220px;display:none;margin-top:10px;border-radius:8px}
-.security{font-size:13px;background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:8px;margin-bottom:18px}
-.topnote{color:var(--muted);font-size:13px;margin:-8px 0 18px}
-@media(max-width:800px){main{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dce3ed;--blue:#245be8;--red:#b42318;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{background:#111827;color:#fff;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:21px;margin:0}header span{color:#cbd5e1;font-size:13px}
+main{max-width:1180px;margin:24px auto;padding:0 16px 50px}
+.hidden{display:none!important}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 4px 18px #17203308}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font:600 14px system-ui;cursor:pointer}
+button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:wait}.secondary{background:#e7edf6;color:#172033}.danger{background:#b42318}.success{background:#15803d}
+input,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:300px;font:13px/1.55 ui-monospace,Consolas,monospace;resize:vertical}
+label{display:block;font-weight:650;margin:0 0 6px}.field{margin-bottom:14px}small,.muted{color:var(--muted);font-size:12px}
+.login{max-width:430px;margin:7vh auto}.login h2{margin:0 0 18px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.split{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px}
+.posts{margin-top:14px;max-height:65vh;overflow:auto}.post{padding:12px;border-bottom:1px solid var(--line);cursor:pointer}.post:hover,.post.active{background:#eff4ff}.post strong{display:block;font-size:14px}.post small{display:block;margin-top:3px}
+.editorgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.editorgrid .wide{grid-column:1/-1}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.status{white-space:pre-wrap;padding:11px;border-radius:8px;background:#eff6ff;color:#1e40af;margin:12px 0}.status.error{background:#fef2f2;color:var(--red)}.status.ok{background:#f0fdf4;color:var(--green)}
+.preview{border:1px solid var(--line);border-radius:9px;padding:15px;min-height:160px;overflow-wrap:anywhere}.preview img{max-width:100%}.preview iframe{width:100%;aspect-ratio:16/9;border:0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.topline h2{margin:0;font-size:19px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.posts{max-height:240px}.editorgrid{grid-template-columns:1fr}.editorgrid .wide{grid-column:auto}}
 </style>
 </head>
 <body>
-<header>
-  <h1>DevicePrice Post Editor</h1>
-  <p>Create Jekyll posts and publish them directly to your GitHub Pages repository.</p>
-</header>
+<header><div><h1>DevicePrice Admin</h1><span>Manage published articles · GitHub-backed Jekyll CMS</span></div><button id="logout" class="secondary hidden">Log out</button></header>
 <main>
-<section class="panel">
-  <h2>Article details</h2>
-  <div class="security"><strong>Security:</strong> Your GitHub token is used only in this browser session and is not saved to a file or browser storage. Do not share this editor URL as a private admin system; anyone can open it, but publishing requires a token with repository write access.</div>
-  <div class="field"><label for="token">GitHub fine-grained personal access token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_..." /><small>Required permission: Contents — Read and write, for repository DevicePrice/deviceprice.github.io.</small></div>
-  <div class="grid2">
-    <div class="field"><label for="title">Article title *</label><input id="title" placeholder="Motorola Razr Flex 27 Price and Specs" required></div>
-    <div class="field"><label for="date">Publication date *</label><input id="date" type="date" required></div>
-  </div>
-  <div class="field"><label for="slug">URL slug / filename</label><input id="slug" placeholder="motorola-razr-flex-27-price-and-specs"><small>The editor creates a unique YYYY-MM-DD-title.md filename in _posts.</small></div>
-  <div class="field"><label for="description">Short description (SEO)</label><input id="description" maxlength="200" placeholder="Price, specifications, release date and latest details."></div>
-  <div class="grid2">
-    <div class="field"><label for="categories">Categories</label><input id="categories" placeholder="Motorola, Smartphones"></div>
-    <div class="field"><label for="tags">Tags</label><input id="tags" placeholder="Razr Flex 27, Motorola price"></div>
-  </div>
-  <div class="field"><label for="image">Featured image upload</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>Recommended: JPG, PNG or WebP; maximum 5 MB.</small><img id="imagePreview" alt="Selected featured image preview"></div>
-  <div class="field"><label for="imageAlt">Image alt text</label><input id="imageAlt" placeholder="Motorola Razr Flex 27 smartphone"></div>
-  <div class="field"><label for="youtube">YouTube video URL</label><div class="grid2"><input id="youtube" placeholder="https://www.youtube.com/watch?v=..."><button type="button" id="insertYoutube" class="secondary">Insert video</button></div><small>Supports youtube.com/watch, youtu.be, Shorts, live and embed links.</small></div>
-  <div class="field"><label for="content">Article content (Markdown supported) *</label><textarea id="content" placeholder="# Introduction&#10;&#10;Write your article here...&#10;&#10;## Price and availability&#10;&#10;Add paragraphs, headings, lists, links and Markdown tables." required></textarea></div>
-  <div class="actions">
-    <button id="publish">Publish to GitHub</button>
-    <button type="button" id="previewBtn" class="secondary">Update preview</button>
-  </div>
-  <div id="status" class="status" role="status"></div>
+<section id="loginView" class="card login">
+<h2>Admin login</h2><p class="muted">Sign in with the username and password configured in your Cloudflare Worker.</p>
+<div class="field"><label for="username">Username</label><input id="username" autocomplete="username" placeholder="Admin username"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Admin password"></div>
+<button id="loginBtn">Sign in</button><div id="loginStatus" class="status hidden"></div>
 </section>
-<aside class="panel">
-  <h2>Article preview</h2>
-  <p class="topnote">A simple preview of your Markdown content. Your existing Jekyll post layout will display the published article.</p>
-  <div id="preview" class="preview"><p class="hint">Your article preview will appear here.</p></div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-  <h2>Publishing destination</h2>
-  <p><strong>Repository:</strong><br>DevicePrice/deviceprice.github.io</p>
-  <p><strong>Branch:</strong><br>main</p>
-  <p><strong>Post folder:</strong><br>_posts/</p>
-  <p><strong>Image folder:</strong><br>assets/uploads/YYYY/MM/</p>
-  <p class="hint">Publishing creates two GitHub commits when an image is selected: one for the image and one for the article. GitHub Pages then rebuilds your website automatically.</p>
-</aside>
+
+<section id="appView" class="hidden">
+<div class="topline"><div><h2>Posts</h2><span class="muted">Select an article to edit, or create a new one.</span></div><div class="row"><button id="newBtn">＋ Create new post</button><button id="refreshBtn" class="secondary">Refresh</button></div></div>
+<div class="split">
+<aside class="card"><input id="search" placeholder="Search posts…"><div id="postList" class="posts"><p class="muted">Loading posts…</p></div></aside>
+<section class="card">
+<div class="topline"><h2 id="formHeading">Create new post</h2><div class="row"><button id="deleteBtn" class="danger hidden">Delete</button></div></div>
+<div id="editorStatus" class="status hidden"></div>
+<div class="editorgrid">
+<div class="field"><label for="title">Post title</label><input id="title" placeholder="Article title"></div>
+<div class="field"><label for="date">Publication date</label><input id="date" type="date"></div>
+<div class="field"><label for="slug">Filename slug</label><input id="slug" placeholder="article-title"><small>Filename is YYYY-MM-DD-slug.md</small></div>
+<div class="field"><label for="description">SEO description</label><input id="description" maxlength="200" placeholder="Short article description"></div>
+<div class="field"><label for="categories">Categories</label><input id="categories" placeholder="Smartphones, OPPO"></div>
+<div class="field"><label for="tags">Tags</label><input id="tags" placeholder="OPPO, phone price"></div>
+<div class="field wide"><label for="image">Upload / replace featured image</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPG, PNG, WebP or GIF, maximum 5 MB. Existing image markup in the article is preserved unless you insert a new one.</small></div>
+<div class="field"><label for="youtube">YouTube URL</label><input id="youtube" placeholder="https://www.youtube.com/watch?v=..."></div>
+<div class="field"><label>&nbsp;</label><button type="button" id="insertVideo" class="secondary">Insert YouTube embed into content</button></div>
+<div class="field wide"><label for="frontmatter">Other Jekyll front matter (optional YAML)</label><textarea id="frontmatter" style="min-height:105px" placeholder="Keep any extra fields used by your theme here."></textarea><small>The editor preserves existing extra front matter when editing a post.</small></div>
+<div class="field wide"><label for="content">Article content (Markdown / HTML)</label><textarea id="content" placeholder="# Introduction&#10;&#10;Write your article content here..."></textarea></div>
+<div class="field wide"><label>Preview</label><div id="preview" class="preview muted">Preview appears here.</div></div>
+</div>
+<div class="toolbar"><button id="saveBtn">Publish / Save changes</button><button id="previewBtn" class="secondary">Update preview</button><button id="resetBtn" class="secondary">Clear editor</button></div>
+</section>
+</div>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
 (() => {
-  "use strict";
-  const OWNER = "DevicePrice";
-  const REPO = "deviceprice.github.io";
-  const BRANCH = "main";
-  const SITE = "https://deviceprice.github.io";
-  const $ = id => document.getElementById(id);
-  let selectedImage = null;
+"use strict";
+// After deploying the Worker, replace this URL with its actual workers.dev URL.
+const API_BASE = "https://REPLACE-WITH-YOUR-WORKER.workers.dev";
+const $ = id => document.getElementById(id);
+let sessionToken = "";
+let posts = [];
+let currentPath = null;
+let currentSha = null;
+let currentRaw = "";
+let selectedFile = null;
 
-  const today = new Date();
-  $("date").value = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-
-  function slugify(s) {
-    return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+function show(el,msg,type=""){el.textContent=msg;el.className="status"+(type?" "+type:"");el.classList.remove("hidden")}
+function hide(el){el.classList.add("hidden")}
+function slugify(s){return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"")}
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function apiUrl(path){if(API_BASE.includes("REPLACE-WITH"))throw new Error("Set API_BASE in admin/index.html to your deployed Cloudflare Worker URL first.");return API_BASE.replace(/\/$/,"")+path}
+async function request(path, options={}) {
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  if(sessionToken) headers.Authorization="Bearer "+sessionToken;
+  const r=await fetch(apiUrl(path),{...options,headers});
+  const data=await r.json().catch(()=>({error:"Unexpected server response"}));
+  if(!r.ok)throw new Error(data.error||("Request failed: "+r.status));
+  return data;
+}
+$("loginBtn").onclick=async()=>{
+  const btn=$("loginBtn");btn.disabled=true;hide($("loginStatus"));
+  try{
+    const data=await request("/api/login",{method:"POST",body:JSON.stringify({username:$("username").value,password:$("password").value})});
+    sessionToken=data.token;$("password").value="";$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logout").classList.remove("hidden");
+    await loadPosts();
+  }catch(e){show($("loginStatus"),e.message,"error")}finally{btn.disabled=false}
+};
+$("logout").onclick=()=>{sessionToken="";posts=[];currentPath=null;$("appView").classList.add("hidden");$("logout").classList.add("hidden");$("loginView").classList.remove("hidden");$("postList").innerHTML="";clearEditor()};
+async function loadPosts(){
+  $("postList").innerHTML="<p class='muted'>Loading…</p>";
+  try{const d=await request("/api/posts");posts=d.posts||[];renderPosts()}
+  catch(e){$("postList").innerHTML="";show($("editorStatus"),e.message,"error")}
+}
+function renderPosts(){
+  const q=$("search").value.toLowerCase();
+  const list=posts.filter(p=>(p.title+" "+p.path).toLowerCase().includes(q));
+  $("postList").innerHTML=list.length?list.map(p=>`<div class="post ${p.path===currentPath?"active":""}" data-path="${encodeURIComponent(p.path)}"><strong>${escapeHtml(p.title||p.path)}</strong><small>${escapeHtml(p.date||"")} · ${escapeHtml(p.path)}</small></div>`).join(""):"<p class='muted'>No posts found.</p>";
+  $("postList").querySelectorAll(".post").forEach(el=>el.onclick=()=>openPost(decodeURIComponent(el.dataset.path)));
+}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function parsePost(raw){
+  const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
+  if(!m)return {yaml:"",body:raw,meta:{}};
+  const yaml=m[1],body=raw.slice(m[0].length),meta={};
+  for(const line of yaml.split(/\r?\n/)){const x=line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);if(x)meta[x[1]]=x[2].replace(/^["']|["']$/g,"")}
+  return {yaml,body,meta};
+}
+function frontmatterExtra(yaml){
+  const keep=[];
+  for(const line of yaml.split(/\r?\n/)){
+    const m=line.match(/^([A-Za-z0-9_-]+):/);
+    if(m&&!["layout","title","date","categories","tags","description","image","featured_image"].includes(m[1]))keep.push(line);
+    else if(!m && line.trim() && keep.length)keep.push(line);
   }
-  $("title").addEventListener("input", () => {
-    if (!$("slug").dataset.edited) $("slug").value = slugify($("title").value);
-    updatePreview();
-  });
-  $("slug").addEventListener("input", () => $("slug").dataset.edited = "1");
-  $("content").addEventListener("input", updatePreview);
-  $("image").addEventListener("change", () => {
-    selectedImage = $("image").files[0] || null;
-    const p = $("imagePreview");
-    if (selectedImage) {
-      if (!/^image\/(jpeg|png|webp|gif)$/.test(selectedImage.type) || selectedImage.size > 5*1024*1024) {
-        selectedImage = null; $("image").value = ""; p.style.display = "none";
-        show("Please choose a JPG, PNG, WebP or GIF image no larger than 5 MB.", true); return;
-      }
-      p.src = URL.createObjectURL(selectedImage); p.style.display = "block";
-    } else p.style.display = "none";
-  });
-
-  function youtubeId(raw) {
-    try {
-      const u = new URL(raw.trim());
-      let id = "";
-      if (u.hostname === "youtu.be") id = u.pathname.split("/").filter(Boolean)[0] || "";
-      else if (/(^|\.)youtube\.com$/.test(u.hostname)) {
-        const parts = u.pathname.split("/").filter(Boolean);
-        if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
-        else if (["embed","shorts","live"].includes(parts[0])) id = parts[1] || "";
-      }
-      return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
-    } catch { return null; }
-  }
-  $("insertYoutube").addEventListener("click", () => {
-    const id = youtubeId($("youtube").value);
-    if (!id) { show("Enter a valid YouTube video URL first.", true); return; }
-    const snippet = '\n\n<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/' + id + '" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>\n\n';
-    const ta = $("content"), start = ta.selectionStart, end = ta.selectionEnd;
-    ta.value = ta.value.slice(0,start) + snippet + ta.value.slice(end);
-    ta.focus(); ta.selectionStart = ta.selectionEnd = start + snippet.length;
-    updatePreview();
-  });
-
-  function updatePreview() {
-    const title = $("title").value || "Article title";
-    const body = $("content").value || "Your article content will appear here.";
-    const rendered = window.marked ? marked.parse(body) : body.replace(/</g,"&lt;");
-    $("preview").innerHTML = DOMPurify.sanitize("<h1>"+escapeHtml(title)+"</h1>"+rendered, {ADD_TAGS:["iframe"], ADD_ATTR:["allow","allowfullscreen","frameborder","scrolling","loading","referrerpolicy"]});
-  }
-  function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  $("previewBtn").addEventListener("click", updatePreview);
-
-  function show(message, error=false, success=false) {
-    const el = $("status"); el.textContent = message; el.style.display = "block";
-    el.className = "status" + (error ? " error" : success ? " success" : "");
-  }
-  function b64Utf8(text) {
-    const bytes = new TextEncoder().encode(text);
-    let binary = ""; for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
-    return btoa(binary);
-  }
-  function b64Bytes(buffer) {
-    const bytes = new Uint8Array(buffer); let binary = "";
-    for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
-    return btoa(binary);
-  }
-  async function api(path, token, options={}) {
-    const response = await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path, {
-      ...options, headers: {
-        "Accept":"application/vnd.github+json",
-        "Authorization":"Bearer "+token,
-        "X-GitHub-Api-Version":"2022-11-28",
-        ...(options.headers || {})
-      }
-    });
-    const data = await response.json().catch(()=>({}));
-    if (!response.ok) throw new Error(data.message || ("GitHub API error "+response.status));
-    return data;
-  }
-  async function uniquePath(path, token) {
-    const dot = path.lastIndexOf("."), stem = path.slice(0,dot), ext = path.slice(dot);
-    let candidate = path, n = 2;
-    while (true) {
-      try { await api(candidate+"?ref="+BRANCH, token); candidate = stem+"-"+n+ext; n++; }
-      catch (e) { if (/Not Found/i.test(e.message)) return candidate; throw e; }
+  return keep.join("\n").trim();
+}
+async function openPost(path){
+  try{
+    const d=await request("/api/post?path="+encodeURIComponent(path));
+    currentPath=path;currentSha=d.sha;currentRaw=d.content;
+    const p=parsePost(d.content),m=p.meta;
+    $("formHeading").textContent="Edit existing post";$("title").value=m.title||path;$("date").value=(m.date||path.match(/\d{4}-\d{2}-\d{2}/)?.[0]||today()).slice(0,10);
+    $("slug").value=path.split("/").pop().replace(/^\d{4}-\d{2}-\d{2}-/,"").replace(/\.md$/,"");
+    $("description").value=m.description||"";$("categories").value=(m.categories||"").replace(/^\[|\]$/g,"").replace(/["']/g,"");
+    $("tags").value=(m.tags||"").replace(/^\[|\]$/g,"").replace(/["']/g,"");
+    $("frontmatter").value=frontmatterExtra(p.yaml);$("content").value=p.body;
+    $("deleteBtn").classList.remove("hidden");$("image").value="";selectedFile=null;hide($("editorStatus"));renderPosts();updatePreview();
+  }catch(e){show($("editorStatus"),e.message,"error")}
+}
+function clearEditor(){
+  currentPath=null;currentSha=null;currentRaw="";selectedFile=null;
+  $("formHeading").textContent="Create new post";$("title").value="";$("date").value=today();$("slug").value="";$("description").value="";
+  $("categories").value="";$("tags").value="";$("frontmatter").value="";$("content").value="";$("youtube").value="";$("image").value="";
+  $("deleteBtn").classList.add("hidden");$("preview").textContent="Preview appears here.";hide($("editorStatus"));renderPosts();
+}
+$("newBtn").onclick=clearEditor;$("resetBtn").onclick=clearEditor;$("refreshBtn").onclick=loadPosts;$("search").oninput=renderPosts;
+$("title").oninput=()=>{if(!currentPath)$("slug").value=slugify($("title").value)};
+$("image").onchange=()=>selectedFile=$("image").files[0]||null;
+function ytId(raw){try{const u=new URL(raw.trim());let id="";if(u.hostname==="youtu.be")id=u.pathname.split("/").filter(Boolean)[0]||"";else if(/(^|\.)youtube\.com$/.test(u.hostname)){const a=u.pathname.split("/").filter(Boolean);id=u.pathname==="/watch"?u.searchParams.get("v")||"":(["embed","shorts","live"].includes(a[0])?a[1]||"":"")}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null}catch{return null}}
+$("insertVideo").onclick=()=>{const id=ytId($("youtube").value);if(!id){show($("editorStatus"),"Enter a valid YouTube URL first.","error");return}const snippet=`\n\n<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube video player" loading="lazy" allowfullscreen></iframe>\n\n`;const t=$("content"),a=t.selectionStart,b=t.selectionEnd;t.value=t.value.slice(0,a)+snippet+t.value.slice(b);t.focus();updatePreview()};
+function updatePreview(){const html=window.marked?marked.parse($("content").value||""):escapeHtml($("content").value);$("preview").innerHTML=DOMPurify.sanitize(html,{ADD_TAGS:["iframe"],ADD_ATTR:["allow","allowfullscreen","loading","title"]})}
+$("previewBtn").onclick=updatePreview;
+function yamlQuote(s){return '"'+String(s||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")+'"'}
+function yamlList(s){const a=s.split(",").map(x=>x.trim()).filter(Boolean);return "["+a.map(yamlQuote).join(", ")+"]"}
+function buildRaw(){
+  const title=$("title").value.trim(),date=$("date").value,slug=slugify($("slug").value||title);
+  if(!title||!date||!slug)throw new Error("Title, date and filename slug are required.");
+  const lines=["---","layout: post","title: "+yamlQuote(title),"date: "+date+" 12:00:00 +0500","categories: "+yamlList($("categories").value),"tags: "+yamlList($("tags").value)];
+  if($("description").value.trim())lines.push("description: "+yamlQuote($("description").value.trim()));
+  const extra=$("frontmatter").value.trim();if(extra)lines.push(extra);
+  lines.push("---","",$("content").value.trim(),"");
+  return {raw:lines.join("\n"),path:"_posts/"+date+"-"+slug+".md"};
+}
+async function uploadImage(path){
+  if(!selectedFile)return path;
+  if(!/^image\/(jpeg|png|webp|gif)$/.test(selectedFile.type)||selectedFile.size>5*1024*1024)throw new Error("Image must be JPG, PNG, WebP or GIF and no larger than 5 MB.");
+  const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(selectedFile)});
+  const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}[selectedFile.type];
+  const date=$("date").value,slug=slugify($("slug").value||$("title").value);
+  const imagePath=`assets/uploads/${date.slice(0,4)}/${date.slice(5,7)}/${slug}.${ext}`;
+  const out=await request("/api/image",{method:"POST",body:JSON.stringify({path:imagePath,content:b64})});
+  return "/"+out.path;
+}
+$("saveBtn").onclick=async()=>{
+  const btn=$("saveBtn");btn.disabled=true;hide($("editorStatus"));
+  try{
+    let {raw,path}=buildRaw();
+    if(selectedFile){const imageUrl=await uploadImage(path);raw=raw.replace("---\n\n","---\n\n![ "+$("title").value.trim()+" ]("+imageUrl+")\n\n");}
+    if(currentPath){
+      const dest=currentPath===path?currentPath:path;
+      await request("/api/post",{method:"PUT",body:JSON.stringify({path:dest,oldPath:currentPath,sha:currentSha,content:raw})});
+      show($("editorStatus"),"Changes saved to GitHub: "+dest,"ok");
+    }else{
+      const out=await request("/api/post",{method:"POST",body:JSON.stringify({path,content:raw})});
+      show($("editorStatus"),"New post published: "+out.path,"ok");
     }
-  }
-  function yamlList(value) {
-    const items = value.split(",").map(x=>x.trim()).filter(Boolean);
-    return items.length ? "["+items.map(x=>'"'+x.replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"').join(", ")+"]" : "[]";
-  }
-
-  $("publish").addEventListener("click", async () => {
-    const btn = $("publish");
-    const token = $("token").value.trim();
-    const title = $("title").value.trim();
-    const date = $("date").value;
-    const slug = slugify($("slug").value || title);
-    const body = $("content").value.trim();
-    if (!token || !title || !date || !slug || !body) { show("Please complete the GitHub token, title, date, slug and article content.", true); return; }
-    if (!/^(github_pat_|ghp_)/.test(token)) { show("The token format does not look like a GitHub personal access token.", true); return; }
-    if (selectedImage && selectedImage.size > 5*1024*1024) { show("Image exceeds the 5 MB limit.", true); return; }
-    btn.disabled = true; btn.textContent = "Publishing…";
-    try {
-      let imageMarkdown = "";
-      if (selectedImage) {
-        const ext = ({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[selectedImage.type];
-        const folder = "assets/uploads/"+date.slice(0,4)+"/"+date.slice(5,7);
-        const imageName = slug+"."+ext;
-        const imagePath = await uniquePath(folder+"/"+imageName, token);
-        show("Uploading image to "+imagePath+"…");
-        await api(imagePath, token, {method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-          message:"Upload article image: "+slug, content:b64Bytes(await selectedImage.arrayBuffer()), branch:BRANCH
-        })});
-        const alt = ($("imageAlt").value.trim() || title).replace(/[\[\]]/g,"");
-        imageMarkdown = "!["+alt+"](/"+imagePath+")\n\n";
-      }
-      const yt = $("youtube").value.trim();
-      if (yt && !youtubeId(yt)) throw new Error("The YouTube URL is invalid. Correct it or clear the field.");
-      let finalBody = body;
-      if (imageMarkdown && !finalBody.includes(imageMarkdown.trim())) finalBody = imageMarkdown + finalBody;
-      if (yt) {
-        const id = youtubeId(yt);
-        const iframe = '<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-        if (!finalBody.includes("youtube-nocookie.com/embed/"+id)) finalBody += "\n\n"+iframe+"\n";
-      }
-      const description = $("description").value.trim().replace(/"/g,'\\"');
-      const front = [
-        "---",
-        "layout: post",
-        'title: "'+title.replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"',
-        "date: "+date+" 12:00:00 +0500",
-        "categories: "+yamlList($("categories").value),
-        "tags: "+yamlList($("tags").value),
-        ...(description ? ['description: "'+description+'"'] : []),
-        "---",
-        "",
-        finalBody,
-        ""
-      ].join("\n");
-      const postFolder = "_posts/"+date+"-"+slug+".md";
-      const postPath = await uniquePath(postFolder, token);
-      show("Publishing article to "+postPath+"…");
-      await api(postPath, token, {method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        message:"Publish post: "+title, content:b64Utf8(front), branch:BRANCH
-      })});
-      show("Published successfully!\nPost file: "+postPath+(selectedImage ? "\nImage uploaded to assets/uploads." : "")+"\n\nGitHub Pages will rebuild your site. Check Actions for deployment status.", false, true);
-      $("slug").dataset.edited = "";
-    } catch (err) {
-      show("Publishing failed: "+err.message+"\n\nCheck that your token has Contents: Read and write access to this repository, and that the main branch exists.", true);
-    } finally {
-      btn.disabled = false; btn.textContent = "Publish to GitHub";
-    }
-  });
-  updatePreview();
+    await loadPosts();
+    const resultingPath=currentPath||path;
+    if(posts.some(p=>p.path===resultingPath))await openPost(resultingPath);
+  }catch(e){show($("editorStatus"),"Save failed: "+e.message,"error")}
+  finally{btn.disabled=false}
+};
+$("deleteBtn").onclick=async()=>{
+  if(!currentPath||!confirm("Permanently delete this post from GitHub?\n\n"+currentPath))return;
+  const btn=$("deleteBtn");btn.disabled=true;
+  try{await request("/api/post",{method:"DELETE",body:JSON.stringify({path:currentPath,sha:currentSha})});show($("editorStatus"),"Post deleted from GitHub.","ok");clearEditor();await loadPosts()}
+  catch(e){show($("editorStatus"),"Delete failed: "+e.message,"error")}finally{btn.disabled=false}
+};
+$("date").value=today();
 })();
 </script>
-</body>
-</html>
+</body></html>
