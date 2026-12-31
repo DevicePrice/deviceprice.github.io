@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Oppo A7 Ultra Price in Saudi Arabia and Full Specifications"
-date: 2026-12-29 12:00:00 +0500
+date: "2026-12-29 12:00:00 +0500"
 categories: ["Oppo"]
 tags: []
 description: "Oppo A7 Ultra Price in Saudi Arabia and Full Specifications"
@@ -13,7 +13,16 @@ The OPPO A7 Ultra (2027) is a smartphone name that mobile enthusiasts may be sea
 
 Note: The OPPO A7 Ultra's official market availability and specifications should be verified through OPPO's official announcements. Any unconfirmed information should be treated as a prediction rather than an official specification.
 
-<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/1ss3DWotRTU" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<div class="youtube-container">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/1ss3DWotRTU"
+    title="YouTube video player"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
 
 OPPO A7 Ultra Price in Saudi Arabia 2027
 
