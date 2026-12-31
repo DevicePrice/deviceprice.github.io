@@ -4,29 +4,58 @@ title: "Smartphone Prices, Specifications & Technology News"
 description: "Find smartphone prices, full specifications, launch dates, comparisons and technology news at DevicePrice."
 ---
 <section class="hero">
-  <h1>Know your next device.</h1>
-  <p>Smartphone prices, full specifications, launch dates and comparisons — all in one place.</p>
+  <div class="hero-copy">
+    <span class="hero-kicker">DEVICEPRICE • THE SMARTPHONE HUB</span>
+    <h1>Know your next device.</h1>
+    <p>Smartphone prices, full specifications, launch dates and comparisons — all in one place.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span class="hero-orbit"></span><span class="hero-phone hero-phone-back"></span><span class="hero-phone hero-phone-front"></span>
+  </div>
 </section>
-<div class="section-heading"><h2>Latest Articles</h2><span class="post-meta">{{ site.posts | size }} articles</span></div>
+
+<div class="section-heading">
+  <div><span class="section-kicker">WHAT'S NEW</span><h2>Latest Articles</h2></div>
+  <span class="post-meta">{{ site.posts | size }} articles</span>
+</div>
 <input class="search-box" id="site-search" type="search" placeholder="Search smartphone articles..." aria-label="Search articles">
 <div class="post-grid" id="post-grid">
 {% for post in site.posts %}
+  {% assign card_image = post.image | default: post.thumbnail | default: post.featured_image %}
   <article class="post-card" data-search="{{ post.title | downcase | escape }} {{ post.categories | join: ' ' | downcase }}">
-    <div class="eyebrow">{% for category in post.categories %}{{ category }}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 145 }}</p>
-    <span class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</span>
+    <a class="post-thumb-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      {% if card_image %}
+        {% if card_image contains '://' %}
+          <img class="post-thumb" src="{{ card_image | escape }}" alt="" loading="lazy" decoding="async">
+        {% else %}
+          <img class="post-thumb" src="{{ card_image | relative_url }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
+      {% else %}
+        <img class="post-thumb" src="{{ '/assets/images/deviceprice-default-thumbnail.svg' | relative_url }}" alt="" loading="lazy" decoding="async">
+      {% endif %}
+      <span class="thumb-badge">{% if post.categories and post.categories.size > 0 %}{{ post.categories | first }}{% else %}DevicePrice{% endif %}</span>
+    </a>
+    <div class="post-card-content">
+      <div class="eyebrow">{% for category in post.categories %}{{ category }}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 145 }}</p>
+      <div class="post-card-footer"><span class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</span><a class="read-link" href="{{ post.url | relative_url }}">Read article <span aria-hidden="true">→</span></a></div>
+    </div>
   </article>
 {% endfor %}
 </div>
-<p id="no-results" hidden>No matching articles found.</p>
+<p id="no-results" class="no-results" hidden>No matching articles found. Try another search.</p>
 <script>
-document.getElementById('site-search').addEventListener('input',function(){
- const q=this.value.toLowerCase().trim();let shown=0;
- document.querySelectorAll('#post-grid .post-card').forEach(card=>{
-  const match=card.dataset.search.includes(q)||card.innerText.toLowerCase().includes(q);
-  card.hidden=!match;if(match)shown++;
+(function(){
+ const input=document.getElementById('site-search');
+ if(!input)return;
+ input.addEventListener('input',function(){
+  const q=this.value.toLowerCase().trim();let shown=0;
+  document.querySelectorAll('#post-grid .post-card').forEach(card=>{
+   const match=card.dataset.search.includes(q)||card.innerText.toLowerCase().includes(q);
+   card.hidden=!match;if(match)shown++;
+  });
+  document.getElementById('no-results').hidden=shown!==0;
  });
- document.getElementById('no-results').hidden=shown!==0;
-});
+})();
 </script>
