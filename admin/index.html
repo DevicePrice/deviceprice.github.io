@@ -2,203 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>DevicePrice Admin</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101827">
+<title>DevicePrice · Admin CMS</title>
 <style>
-:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dce3ed;--blue:#245be8;--red:#b42318;--green:#15803d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
-header{background:#111827;color:#fff;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
-header h1{font-size:21px;margin:0}header span{color:#cbd5e1;font-size:13px}
-main{max-width:1180px;margin:24px auto;padding:0 16px 50px}
-.hidden{display:none!important}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 4px 18px #17203308}
-button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font:600 14px system-ui;cursor:pointer}
-button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:wait}.secondary{background:#e7edf6;color:#172033}.danger{background:#b42318}.success{background:#15803d}
-input,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:300px;font:13px/1.55 ui-monospace,Consolas,monospace;resize:vertical}
-label{display:block;font-weight:650;margin:0 0 6px}.field{margin-bottom:14px}small,.muted{color:var(--muted);font-size:12px}
-.login{max-width:430px;margin:7vh auto}.login h2{margin:0 0 18px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.split{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px}
-.posts{margin-top:14px;max-height:65vh;overflow:auto}.post{padding:12px;border-bottom:1px solid var(--line);cursor:pointer}.post:hover,.post.active{background:#eff4ff}.post strong{display:block;font-size:14px}.post small{display:block;margin-top:3px}
-.editorgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.editorgrid .wide{grid-column:1/-1}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.status{white-space:pre-wrap;padding:11px;border-radius:8px;background:#eff6ff;color:#1e40af;margin:12px 0}.status.error{background:#fef2f2;color:var(--red)}.status.ok{background:#f0fdf4;color:var(--green)}
-.preview{border:1px solid var(--line);border-radius:9px;padding:15px;min-height:160px;overflow-wrap:anywhere}.preview img{max-width:100%}.preview iframe{width:100%;aspect-ratio:16/9;border:0}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.topline h2{margin:0;font-size:19px}
-@media(max-width:850px){.split{grid-template-columns:1fr}.posts{max-height:240px}.editorgrid{grid-template-columns:1fr}.editorgrid .wide{grid-column:auto}}
-</style>
-</head>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#68758b;--line:#e1e6ef;--blue:#315eea;--blue2:#2449c4;--red:#c0392b;--green:#15803d;--nav:#101827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}button:hover{background:var(--blue2)}button:disabled{opacity:.55;cursor:wait}.secondary{background:#edf1f8;color:#26334a}.secondary:hover{background:#dfe6f1}.danger{background:var(--red)}.ghost{background:transparent;color:#dbe5f5}.hidden{display:none!important}.muted,small{color:var(--muted)}small{font-size:12px}.shell{min-height:100vh}.header{height:68px;background:var(--nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:16px}.brand{font-size:19px;font-weight:800;letter-spacing:-.4px}.brand span{color:#81a2ff}.header-right{display:flex;align-items:center;gap:12px;color:#c7d1e0;font-size:12px}.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}.sidebar{background:#172235;color:#d6deeb;padding:22px 14px}.nav-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8b9ab0;padding:8px 12px}.navbtn{width:100%;text-align:left;background:transparent;color:#d6deeb;margin:3px 0;padding:11px 12px;font-weight:550}.navbtn.active,.navbtn:hover{background:#293a56;color:#fff}.side-note{font-size:11px;color:#91a0b5;margin:28px 10px 0;line-height:1.6}.main{padding:28px;max-width:1600px;width:100%;margin:0 auto}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.pagehead h1{font-size:25px;margin:0;letter-spacing:-.7px}.pagehead p{margin:3px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 5px 20px #18233b06}.stat-label{color:var(--muted);font-size:12px;font-weight:650}.stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:3px}.toolbarrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbarrow input,.toolbarrow select{width:auto;min-width:170px}.control,input,textarea,select{border:1px solid #d6deea;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);outline:none}.control:focus,input:focus,textarea:focus,select:focus{border-color:#8ba5fa;box-shadow:0 0 0 3px #315eea16}.toolbarrow input{flex:1;min-width:200px}.tablewrap{overflow:auto;margin-top:14px}.posttable{width:100%;border-collapse:collapse;min-width:700px}.posttable th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;padding:11px;border-bottom:1px solid var(--line)}.posttable td{padding:13px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle}.posttitle{font-weight:700}.postfile{font-size:11px;color:var(--muted);max-width:420px;overflow-wrap:anywhere}.actions{display:flex;gap:6px}.actions button{padding:7px 10px;font-size:12px}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#eaf0ff;color:#3152b5;font-size:11px}.editor{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:17px}.editor-main,.editor-side{display:flex;flex-direction:column;gap:14px}.field label{display:block;font-weight:700;margin-bottom:6px;font-size:12px}.field input,.field textarea{width:100%}.field textarea{min-height:320px;resize:vertical;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.field textarea.front{min-height:120px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.wide{grid-column:1/-1}.section-title{font-weight:750;font-size:14px;margin:0 0 14px}.editor-actions{display:flex;gap:9px;flex-wrap:wrap}.mdbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.mdbar button{padding:6px 9px;font-size:12px}.preview{min-height:200px;overflow-wrap:anywhere}.preview h1,.preview h2,.preview h3{line-height:1.25}.preview img{max-width:100%;height:auto}.preview iframe{max-width:100%;width:100%;aspect-ratio:16/9;border:0}.notice{padding:11px 13px;border-radius:9px;background:#edf3ff;color:#2146a7;margin:12px 0;white-space:pre-wrap}.notice.error{background:#fff0ee;color:#a52d22}.notice.ok{background:#eaf8ef;color:#146b34}.loginwrap{max-width:470px;margin:8vh auto;padding:0 16px}.loginbox{padding:28px}.loginbox h1{margin:0 0 5px;font-size:25px}.loginbox .field{margin:16px 0}.loginbox input{width:100%}.check{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--muted);font-weight:500}.check input{width:auto;margin-top:3px}.warning{background:#fff8e8;border:1px solid #f3dfae;color:#73521a;padding:12px;border-radius:9px;font-size:12px;margin:16px 0}.empty{text-align:center;padding:35px;color:var(--muted)}.loading{display:inline-flex;align-items:center;gap:8px}.spinner{width:15px;height:15px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.imagepreview{max-width:100%;max-height:150px;object-fit:contain;display:block;margin-top:9px;border-radius:8px}.previewhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+@media(max-width:1050px){.editor{grid-template-columns:1fr}.editor-side{display:grid;grid-template-columns:1fr 1fr}.layout{grid-template-columns:175px 1fr}.main{padding:20px}}
+@media(max-width:700px){.header{padding:0 15px}.layout{display:block}.sidebar{display:flex;padding:7px;gap:5px;overflow:auto}.nav-label,.side-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0}.main{padding:16px}.cards{grid-template-columns:1fr 1fr}.pagehead{align-items:flex-start;flex-direction:column}.grid2{grid-template-columns:1fr}.wide{grid-column:auto}.editor-side{display:flex}.header-right #repoLabel{display:none}}
+</style></head>
 <body>
-<header><div><h1>DevicePrice Admin</h1><span>Manage published articles · GitHub-backed Jekyll CMS</span></div><button id="logout" class="secondary hidden">Log out</button></header>
-<main>
-<section id="loginView" class="card login">
-<h2>Admin login</h2><p class="muted">Sign in with the username and password configured in your Cloudflare Worker.</p>
-<div class="field"><label for="username">Username</label><input id="username" autocomplete="username" placeholder="Admin username"></div>
-<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Admin password"></div>
-<button id="loginBtn">Sign in</button><div id="loginStatus" class="status hidden"></div>
-</section>
-
-<section id="appView" class="hidden">
-<div class="topline"><div><h2>Posts</h2><span class="muted">Select an article to edit, or create a new one.</span></div><div class="row"><button id="newBtn">＋ Create new post</button><button id="refreshBtn" class="secondary">Refresh</button></div></div>
-<div class="split">
-<aside class="card"><input id="search" placeholder="Search posts…"><div id="postList" class="posts"><p class="muted">Loading posts…</p></div></aside>
-<section class="card">
-<div class="topline"><h2 id="formHeading">Create new post</h2><div class="row"><button id="deleteBtn" class="danger hidden">Delete</button></div></div>
-<div id="editorStatus" class="status hidden"></div>
-<div class="editorgrid">
-<div class="field"><label for="title">Post title</label><input id="title" placeholder="Article title"></div>
-<div class="field"><label for="date">Publication date</label><input id="date" type="date"></div>
-<div class="field"><label for="slug">Filename slug</label><input id="slug" placeholder="article-title"><small>Filename is YYYY-MM-DD-slug.md</small></div>
-<div class="field"><label for="description">SEO description</label><input id="description" maxlength="200" placeholder="Short article description"></div>
-<div class="field"><label for="categories">Categories</label><input id="categories" placeholder="Smartphones, OPPO"></div>
-<div class="field"><label for="tags">Tags</label><input id="tags" placeholder="OPPO, phone price"></div>
-<div class="field wide"><label for="image">Upload / replace featured image</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPG, PNG, WebP or GIF, maximum 5 MB. Existing image markup in the article is preserved unless you insert a new one.</small></div>
-<div class="field"><label for="youtube">YouTube URL</label><input id="youtube" placeholder="https://www.youtube.com/watch?v=..."></div>
-<div class="field"><label>&nbsp;</label><button type="button" id="insertVideo" class="secondary">Insert YouTube embed into content</button></div>
-<div class="field wide"><label for="frontmatter">Other Jekyll front matter (optional YAML)</label><textarea id="frontmatter" style="min-height:105px" placeholder="Keep any extra fields used by your theme here."></textarea><small>The editor preserves existing extra front matter when editing a post.</small></div>
-<div class="field wide"><label for="content">Article content (Markdown / HTML)</label><textarea id="content" placeholder="# Introduction&#10;&#10;Write your article content here..."></textarea></div>
-<div class="field wide"><label>Preview</label><div id="preview" class="preview muted">Preview appears here.</div></div>
-</div>
-<div class="toolbar"><button id="saveBtn">Publish / Save changes</button><button id="previewBtn" class="secondary">Update preview</button><button id="resetBtn" class="secondary">Clear editor</button></div>
-</section>
-</div>
-</section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<header class="header"><div class="brand">Device<span>Price</span> <small style="color:#9ba9bd;font-weight:500">/ CMS</small></div><div class="header-right"><span id="repoLabel">deviceprice / deviceprice.github.io · main</span><button id="logout" class="ghost hidden">Log out</button></div></header>
+<section id="loginView" class="loginwrap"><div class="card loginbox"><h1>Welcome back</h1><p class="muted">Sign in to manage your DevicePrice articles.</p><div id="loginNotice" class="notice hidden"></div><div class="field"><label for="token">GitHub Personal Access Token</label><input id="token" type="password" autocomplete="off" placeholder="Paste your fine-grained token"></div><label class="check"><input id="remember" type="checkbox"> Remember token in this browser (localStorage)</label><div class="warning"><b>Security:</b> localStorage is not encrypted. Use a fine-grained PAT restricted to <b>deviceprice/deviceprice.github.io</b> with Contents: Read and write permission. Never share your token or use a token you do not trust.</div><button id="loginBtn" style="width:100%">Connect to GitHub</button><p class="muted" style="font-size:11px;margin:14px 0 0">Your token is sent directly to api.github.com and is never written to this project or committed.</p></div></section>
+<div id="appView" class="layout hidden"><aside class="sidebar"><div class="nav-label">Workspace</div><button class="navbtn active" id="navPosts">▤ &nbsp; Articles</button><button class="navbtn" id="navCreate">＋ &nbsp; Create post</button><div class="side-note">Changes are committed directly to the <b>main</b> branch through GitHub.</div></aside>
+<main class="main"><section id="dashboardView"><div class="pagehead"><div><h1>Articles</h1><p>Manage published posts in your Jekyll repository.</p></div><button id="newBtn">＋ Create new post</button></div><div class="cards"><div class="card"><div class="stat-label">Published articles</div><div class="stat-value" id="publishedCount">—</div></div><div class="card"><div class="stat-label">Draft articles</div><div class="stat-value" id="draftCount">—</div></div><div class="card"><div class="stat-label">Recently updated</div><div class="stat-value" id="recentCount">—</div></div></div><div class="card"><div class="toolbarrow"><input id="search" placeholder="Search title, filename or category…"><select id="categoryFilter"><option value="">All categories</option></select><select id="sortBy"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="title-asc">Title A–Z</option><option value="title-desc">Title Z–A</option></select><button id="refreshBtn" class="secondary">↻ Refresh</button></div><div id="listNotice" class="notice hidden"></div><div class="tablewrap"><table class="posttable"><thead><tr><th>Article</th><th>Date</th><th>Category</th><th>Actions</th></tr></thead><tbody id="postRows"><tr><td colspan="4" class="empty">Connect to GitHub to load articles.</td></tr></tbody></table></div></div></section>
+<section id="editorView" class="hidden"><div class="pagehead"><div><h1 id="editorHeading">Create new post</h1><p id="editorSub">Write and publish an article to GitHub.</p></div><button id="backBtn" class="secondary">← All articles</button></div><div id="editorNotice" class="notice hidden"></div><div class="editor"><div class="editor-main"><div class="card"><h2 class="section-title">Article details</h2><div class="grid2"><div class="field wide"><label for="title">Article title *</label><input id="title" placeholder="Enter article title"></div><div class="field"><label for="date">Publication date *</label><input id="date" type="date"></div><div class="field"><label for="slug">URL slug *</label><input id="slug" placeholder="article-url-slug"></div><div class="field wide"><label for="description">SEO meta description</label><input id="description" maxlength="200" placeholder="A concise description for search engines"></div><div class="field"><label for="categories">Categories (comma-separated)</label><input id="categories" placeholder="Smartphones, Samsung"></div><div class="field"><label for="tags">Tags (comma-separated)</label><input id="tags" placeholder="Samsung, price, specifications"></div><div class="field wide"><label for="featured">Featured image URL</label><input id="featured" placeholder="/assets/uploads/2026/12/image.webp"></div><div class="field wide"><label for="extra">Additional original front matter (YAML)</label><textarea id="extra" class="front" placeholder="Keep any other Jekyll fields here."></textarea><small>Existing extra metadata and permalink values are preserved when editing.</small></div></div></div>
+<div class="card"><div class="previewhead"><h2 class="section-title" style="margin:0">Article content</h2><span class="muted" style="font-size:11px">Markdown / HTML</span></div><div class="mdbar"><button type="button" class="secondary" data-wrap="**">Bold</button><button type="button" class="secondary" data-wrap="*">Italic</button><button type="button" class="secondary" data-prefix="# ">H1</button><button type="button" class="secondary" data-prefix="## ">H2</button><button type="button" class="secondary" data-prefix="- ">List</button><button type="button" class="secondary" data-wrap="[">Link</button><button type="button" class="secondary" id="insertImage">Image</button><button type="button" class="secondary" id="insertYoutube">YouTube</button></div><div class="field"><textarea id="content" style="min-height:480px" placeholder="# Introduction&#10;&#10;Write your article here…"></textarea></div><div class="editor-actions"><button id="saveBtn">Save to GitHub</button><button id="previewBtn" class="secondary">Update preview</button><button id="clearBtn" class="secondary">Clear editor</button></div></div></div>
+<div class="editor-side"><div class="card"><h2 class="section-title">Featured image upload</h2><div class="field"><label for="imageFile">Choose image</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPG, PNG, WebP or GIF. GitHub Contents API works best with files under 1 MB; maximum 1 MB here.</small><img id="imagePreview" class="imagepreview hidden" alt="Selected image preview"></div><button id="uploadBtn" class="secondary" style="width:100%">Upload image to GitHub</button><p class="muted" id="uploadResult" style="font-size:11px;overflow-wrap:anywhere"></p></div><div class="card"><h2 class="section-title">Live preview</h2><div id="preview" class="preview muted">Preview will appear here.</div></div><div class="card"><h2 class="section-title">Article actions</h2><button id="deleteBtn" class="danger hidden" style="width:100%">Delete article</button><p class="muted" style="font-size:11px;margin-bottom:0">Deleting removes the Markdown/HTML file from the main branch and cannot be undone here.</p></div></div></div></section></main></div>
 <script>
-(() => {
-"use strict";
-// After deploying the Worker, replace this URL with its actual workers.dev URL.
-const API_BASE = "https://REPLACE-WITH-YOUR-WORKER.workers.dev";
-const $ = id => document.getElementById(id);
-let sessionToken = "";
-let posts = [];
-let currentPath = null;
-let currentSha = null;
-let currentRaw = "";
-let selectedFile = null;
-
-function show(el,msg,type=""){el.textContent=msg;el.className="status"+(type?" "+type:"");el.classList.remove("hidden")}
+(()=>{"use strict";
+const OWNER="deviceprice",REPO="deviceprice.github.io",BRANCH="main",API="https://api.github.com";
+const $=id=>document.getElementById(id);let token="",posts=[],drafts=[],currentPath=null,currentSha=null,originalYaml="",busy=false;
+const headers=()=>({"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"});
+function notice(el,msg,type=""){el.textContent=msg;el.className="notice"+(type?" "+type:"");el.classList.remove("hidden")}
 function hide(el){el.classList.add("hidden")}
-function slugify(s){return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"")}
 function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
-function apiUrl(path){if(API_BASE.includes("REPLACE-WITH"))throw new Error("Set API_BASE in admin/index.html to your deployed Cloudflare Worker URL first.");return API_BASE.replace(/\/$/,"")+path}
-async function request(path, options={}) {
-  const headers={"Content-Type":"application/json",...(options.headers||{})};
-  if(sessionToken) headers.Authorization="Bearer "+sessionToken;
-  const r=await fetch(apiUrl(path),{...options,headers});
-  const data=await r.json().catch(()=>({error:"Unexpected server response"}));
-  if(!r.ok)throw new Error(data.error||("Request failed: "+r.status));
-  return data;
-}
-$("loginBtn").onclick=async()=>{
-  const btn=$("loginBtn");btn.disabled=true;hide($("loginStatus"));
-  try{
-    const data=await request("/api/login",{method:"POST",body:JSON.stringify({username:$("username").value,password:$("password").value})});
-    sessionToken=data.token;$("password").value="";$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logout").classList.remove("hidden");
-    await loadPosts();
-  }catch(e){show($("loginStatus"),e.message,"error")}finally{btn.disabled=false}
-};
-$("logout").onclick=()=>{sessionToken="";posts=[];currentPath=null;$("appView").classList.add("hidden");$("logout").classList.add("hidden");$("loginView").classList.remove("hidden");$("postList").innerHTML="";clearEditor()};
-async function loadPosts(){
-  $("postList").innerHTML="<p class='muted'>Loading…</p>";
-  try{const d=await request("/api/posts");posts=d.posts||[];renderPosts()}
-  catch(e){$("postList").innerHTML="";show($("editorStatus"),e.message,"error")}
-}
-function renderPosts(){
-  const q=$("search").value.toLowerCase();
-  const list=posts.filter(p=>(p.title+" "+p.path).toLowerCase().includes(q));
-  $("postList").innerHTML=list.length?list.map(p=>`<div class="post ${p.path===currentPath?"active":""}" data-path="${encodeURIComponent(p.path)}"><strong>${escapeHtml(p.title||p.path)}</strong><small>${escapeHtml(p.date||"")} · ${escapeHtml(p.path)}</small></div>`).join(""):"<p class='muted'>No posts found.</p>";
-  $("postList").querySelectorAll(".post").forEach(el=>el.onclick=()=>openPost(decodeURIComponent(el.dataset.path)));
-}
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function parsePost(raw){
-  const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
-  if(!m)return {yaml:"",body:raw,meta:{}};
-  const yaml=m[1],body=raw.slice(m[0].length),meta={};
-  for(const line of yaml.split(/\r?\n/)){const x=line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);if(x)meta[x[1]]=x[2].replace(/^["']|["']$/g,"")}
-  return {yaml,body,meta};
-}
-function frontmatterExtra(yaml){
-  const keep=[];
-  for(const line of yaml.split(/\r?\n/)){
-    const m=line.match(/^([A-Za-z0-9_-]+):/);
-    if(m&&!["layout","title","date","categories","tags","description","image","featured_image"].includes(m[1]))keep.push(line);
-    else if(!m && line.trim() && keep.length)keep.push(line);
-  }
-  return keep.join("\n").trim();
-}
-async function openPost(path){
-  try{
-    const d=await request("/api/post?path="+encodeURIComponent(path));
-    currentPath=path;currentSha=d.sha;currentRaw=d.content;
-    const p=parsePost(d.content),m=p.meta;
-    $("formHeading").textContent="Edit existing post";$("title").value=m.title||path;$("date").value=(m.date||path.match(/\d{4}-\d{2}-\d{2}/)?.[0]||today()).slice(0,10);
-    $("slug").value=path.split("/").pop().replace(/^\d{4}-\d{2}-\d{2}-/,"").replace(/\.md$/,"");
-    $("description").value=m.description||"";$("categories").value=(m.categories||"").replace(/^\[|\]$/g,"").replace(/["']/g,"");
-    $("tags").value=(m.tags||"").replace(/^\[|\]$/g,"").replace(/["']/g,"");
-    $("frontmatter").value=frontmatterExtra(p.yaml);$("content").value=p.body;
-    $("deleteBtn").classList.remove("hidden");$("image").value="";selectedFile=null;hide($("editorStatus"));renderPosts();updatePreview();
-  }catch(e){show($("editorStatus"),e.message,"error")}
-}
-function clearEditor(){
-  currentPath=null;currentSha=null;currentRaw="";selectedFile=null;
-  $("formHeading").textContent="Create new post";$("title").value="";$("date").value=today();$("slug").value="";$("description").value="";
-  $("categories").value="";$("tags").value="";$("frontmatter").value="";$("content").value="";$("youtube").value="";$("image").value="";
-  $("deleteBtn").classList.add("hidden");$("preview").textContent="Preview appears here.";hide($("editorStatus"));renderPosts();
-}
-$("newBtn").onclick=clearEditor;$("resetBtn").onclick=clearEditor;$("refreshBtn").onclick=loadPosts;$("search").oninput=renderPosts;
-$("title").oninput=()=>{if(!currentPath)$("slug").value=slugify($("title").value)};
-$("image").onchange=()=>selectedFile=$("image").files[0]||null;
-function ytId(raw){try{const u=new URL(raw.trim());let id="";if(u.hostname==="youtu.be")id=u.pathname.split("/").filter(Boolean)[0]||"";else if(/(^|\.)youtube\.com$/.test(u.hostname)){const a=u.pathname.split("/").filter(Boolean);id=u.pathname==="/watch"?u.searchParams.get("v")||"":(["embed","shorts","live"].includes(a[0])?a[1]||"":"")}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null}catch{return null}}
-$("insertVideo").onclick=()=>{const id=ytId($("youtube").value);if(!id){show($("editorStatus"),"Enter a valid YouTube URL first.","error");return}const snippet=`\n\n<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube video player" loading="lazy" allowfullscreen></iframe>\n\n`;const t=$("content"),a=t.selectionStart,b=t.selectionEnd;t.value=t.value.slice(0,a)+snippet+t.value.slice(b);t.focus();updatePreview()};
-function updatePreview(){const html=window.marked?marked.parse($("content").value||""):escapeHtml($("content").value);$("preview").innerHTML=DOMPurify.sanitize(html,{ADD_TAGS:["iframe"],ADD_ATTR:["allow","allowfullscreen","loading","title"]})}
-$("previewBtn").onclick=updatePreview;
-function yamlQuote(s){return '"'+String(s||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")+'"'}
-function yamlList(s){const a=s.split(",").map(x=>x.trim()).filter(Boolean);return "["+a.map(yamlQuote).join(", ")+"]"}
-function buildRaw(){
-  const title=$("title").value.trim(),date=$("date").value,slug=slugify($("slug").value||title);
-  if(!title||!date||!slug)throw new Error("Title, date and filename slug are required.");
-  const lines=["---","layout: post","title: "+yamlQuote(title),"date: "+date+" 12:00:00 +0500","categories: "+yamlList($("categories").value),"tags: "+yamlList($("tags").value)];
-  if($("description").value.trim())lines.push("description: "+yamlQuote($("description").value.trim()));
-  const extra=$("frontmatter").value.trim();if(extra)lines.push(extra);
-  lines.push("---","",$("content").value.trim(),"");
-  return {raw:lines.join("\n"),path:"_posts/"+date+"-"+slug+".md"};
-}
-async function uploadImage(path){
-  if(!selectedFile)return path;
-  if(!/^image\/(jpeg|png|webp|gif)$/.test(selectedFile.type)||selectedFile.size>5*1024*1024)throw new Error("Image must be JPG, PNG, WebP or GIF and no larger than 5 MB.");
-  const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(selectedFile)});
-  const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}[selectedFile.type];
-  const date=$("date").value,slug=slugify($("slug").value||$("title").value);
-  const imagePath=`assets/uploads/${date.slice(0,4)}/${date.slice(5,7)}/${slug}.${ext}`;
-  const out=await request("/api/image",{method:"POST",body:JSON.stringify({path:imagePath,content:b64})});
-  return "/"+out.path;
-}
-$("saveBtn").onclick=async()=>{
-  const btn=$("saveBtn");btn.disabled=true;hide($("editorStatus"));
-  try{
-    let {raw,path}=buildRaw();
-    if(selectedFile){const imageUrl=await uploadImage(path);raw=raw.replace("---\n\n","---\n\n![ "+$("title").value.trim()+" ]("+imageUrl+")\n\n");}
-    if(currentPath){
-      const dest=currentPath===path?currentPath:path;
-      await request("/api/post",{method:"PUT",body:JSON.stringify({path:dest,oldPath:currentPath,sha:currentSha,content:raw})});
-      show($("editorStatus"),"Changes saved to GitHub: "+dest,"ok");
-    }else{
-      const out=await request("/api/post",{method:"POST",body:JSON.stringify({path,content:raw})});
-      show($("editorStatus"),"New post published: "+out.path,"ok");
-    }
-    await loadPosts();
-    const resultingPath=currentPath||path;
-    if(posts.some(p=>p.path===resultingPath))await openPost(resultingPath);
-  }catch(e){show($("editorStatus"),"Save failed: "+e.message,"error")}
-  finally{btn.disabled=false}
-};
-$("deleteBtn").onclick=async()=>{
-  if(!currentPath||!confirm("Permanently delete this post from GitHub?\n\n"+currentPath))return;
-  const btn=$("deleteBtn");btn.disabled=true;
-  try{await request("/api/post",{method:"DELETE",body:JSON.stringify({path:currentPath,sha:currentSha})});show($("editorStatus"),"Post deleted from GitHub.","ok");clearEditor();await loadPosts()}
-  catch(e){show($("editorStatus"),"Delete failed: "+e.message,"error")}finally{btn.disabled=false}
-};
-$("date").value=today();
+function slugify(s){return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(path,opts={}){let r;try{r=await fetch(API+path,{...opts,headers:{...headers(),...(opts.headers||{})}})}catch(e){throw new Error("Network/CORS error connecting to GitHub. Check your connection and try again.")}let data;const txt=await r.text();try{data=txt?JSON.parse(txt):{}}catch{data={message:txt||"Unexpected GitHub response"}}if(!r.ok){let msg=data.message||("GitHub API error "+r.status);if(r.status===401)msg="Invalid or expired token. Create a new fine-grained PAT and try again.";if(r.status===403&&r.headers.get("X-RateLimit-Remaining")==="0")msg="GitHub API rate limit reached. Wait until the reset time and retry.";if(r.status===404)msg="Repository or file not found. Check repository access and branch.";if(r.status===409||r.status===422)msg+=" (The file may have changed on GitHub; refresh before retrying.)";throw new Error(msg)}return data}
+function decodeContent(s){const clean=(s||"").replace(/\n/g,"");const bin=atob(clean);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function encodeContent(s){const bytes=new TextEncoder().encode(s);let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin)}
+function filePath(p){return p.split("/").map(encodeURIComponent).join("/")}
+async function listDir(dir){try{return await api(`/repos/${OWNER}/${REPO}/contents/${dir}?ref=${BRANCH}`)}catch(e){if(/not found/i.test(e.message))return [];throw e}}
+function parseFront(raw){const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);return m?{yaml:m[1],body:raw.slice(m[0].length)}:{yaml:"",body:raw}}
+function scalar(y,k){const m=y.match(new RegExp("^"+k+":\\s*(.*)$","m"));if(!m)return "";let v=m[1].trim();if((v[0]==='"'&&v.at(-1)==='"')||(v[0]==="'"&&v.at(-1)==="'"))v=v.slice(1,-1);return v}
+function listVal(y,k){let v=scalar(y,k);if(!v)return "";if(v.startsWith("["))return (v.match(/(["'])(.*?)\1/g)||[]).map(x=>x.slice(1,-1)).join(", ");return v}
+function setYaml(y,k,v){const re=new RegExp("^"+k+":.*(?:\\r?\\n)?","m");if(re.test(y))return y.replace(re,k+": "+v+"\n");return y.trimEnd()+"\n"+k+": "+v+"\n"}
+function splitExtra(y){const known=["layout","title","date","categories","tags","description","image","featured_image"];return y.split(/\r?\n/).filter(line=>{const m=line.match(/^([A-Za-z0-9_-]+):/);return !m||!known.includes(m[1])}).join("\n").trim()}
+function knownOnly(y){const known=["layout","title","date","categories","tags","description","image","featured_image"];let keep=true;return y.split(/\r?\n/).filter(line=>{const m=line.match(/^([A-Za-z0-9_-]+):/);if(m){keep=known.includes(m[1]);return keep}if(/^\s+/.test(line))return keep;return true}).join("\n").trim()}
+function renderMarkdown(md){let s=safe(md);s=s.replace(/```([\s\S]*?)```/g,(_,x)=>"<pre><code>"+x.trim()+"</code></pre>");s=s.replace(/!\[([^\]]*)\]\((https?:\/\/[^ )]+|\/[^ )]+)\)/g,'<img alt="$1" src="$2">');s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');s=s.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");s=s.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\*(.*?)\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");s=s.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>");s=s.replace(/(?:<li>.*<\/li>\n?)+/g,x=>"<ul>"+x+"</ul>");s=s.split(/\n{2,}/).map(x=>/^(<h[1-6]|<ul|<pre|<img|<iframe)/.test(x.trim())?x:"<p>"+x.replace(/\n/g,"<br>")+"</p>").join("\n");return s.replace(/&lt;iframe([^&]*)&gt;([\s\S]*?)&lt;\/iframe&gt;/g,"&lt;iframe$1&gt;$2&lt;/iframe&gt;")}
+function renderPosts(){const q=$("search").value.toLowerCase(),cat=$("categoryFilter").value,sort=$("sortBy").value;let arr=posts.filter(p=>(p.title+" "+p.path+" "+p.categories.join(" ")).toLowerCase().includes(q)&&(!cat||p.categories.includes(cat)));arr.sort((a,b)=>sort==="title-asc"?a.title.localeCompare(b.title):sort==="title-desc"?b.title.localeCompare(a.title):sort==="date-asc"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));$("postRows").innerHTML=arr.length?arr.map(p=>`<tr><td><div class="posttitle">${safe(p.title||p.path)}</div><div class="postfile">${safe(p.path)}</div></td><td>${safe(p.date||"—")}</td><td>${p.categories[0]?`<span class="badge">${safe(p.categories[0])}</span>`:"—"}</td><td><div class="actions"><button class="secondary" data-edit="${safe(p.path)}">Edit</button><button class="secondary" data-preview="${safe(p.path)}">Preview</button><button class="danger" data-delete="${safe(p.path)}">Delete</button></div></td></tr>`).join(""):'<tr><td colspan="4" class="empty">No matching articles found.</td></tr>';$("postRows").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openPost(b.dataset.edit));$("postRows").querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>openPost(b.dataset.preview,true));$("postRows").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePath(b.dataset.delete));}
+async function loadPosts(){notice($("listNotice"),"Loading articles from GitHub…");try{const [files,d]=await Promise.all([listDir("_posts"),listDir("_drafts")]);posts=(files||[]).filter(f=>f.type==="file"&&/\.(md|markdown|html|htm)$/i.test(f.name)).map(f=>({path:f.path,name:f.name}));drafts=(d||[]).filter(f=>f.type==="file");await Promise.all(posts.map(async p=>{const f=await api(`/repos/${OWNER}/${REPO}/contents/${filePath(p.path)}?ref=${BRANCH}`);const raw=decodeContent(f.content);const x=parseFront(raw),y=x.yaml;p.title=scalar(y,"title")||p.name;p.date=(scalar(y,"date").match(/\d{4}-\d{2}-\d{2}/)||p.name.match(/\d{4}-\d{2}-\d{2}/)||[""])[0];p.categories=listVal(y,"categories").split(",").map(s=>s.trim()).filter(Boolean);p.sha=f.sha;p.raw=raw;}));posts.sort((a,b)=>b.date.localeCompare(a.date));$("publishedCount").textContent=posts.length;$("draftCount").textContent=drafts.length;$("recentCount").textContent=Math.min(5,posts.length);const cats=[...new Set(posts.flatMap(p=>p.categories))].sort();$("categoryFilter").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join("");hide($("listNotice"));renderPosts()}catch(e){notice($("listNotice"),e.message,"error")}}
+function showEditor(){ $("dashboardView").classList.add("hidden");$("editorView").classList.remove("hidden");$("navPosts").classList.remove("active");$("navCreate").classList.add("active")}
+function showDashboard(){$("editorView").classList.add("hidden");$("dashboardView").classList.remove("hidden");$("navCreate").classList.remove("active");$("navPosts").classList.add("active")}
+function clearEditor(){currentPath=null;currentSha=null;originalYaml="";$("editorHeading").textContent="Create new post";$("editorSub").textContent="Write and publish an article to GitHub.";["title","slug","description","categories","tags","featured","extra","content"].forEach(id=>$(id).value="");$("date").value=today();$("deleteBtn").classList.add("hidden");$("imageFile").value="";$("imagePreview").classList.add("hidden");$("uploadResult").textContent="";$("preview").innerHTML="Preview will appear here.";hide($("editorNotice"));showEditor()}
+async function openPost(path,previewOnly=false){notice($("listNotice"),"Loading article…");try{const f=await api(`/repos/${OWNER}/${REPO}/contents/${filePath(path)}?ref=${BRANCH}`),raw=decodeContent(f.content),p=parseFront(raw),y=p.yaml;currentPath=path;currentSha=f.sha;originalYaml=y;$("editorHeading").textContent="Edit article";$("editorSub").textContent=path;$("title").value=scalar(y,"title");$("date").value=(scalar(y,"date").match(/\d{4}-\d{2}-\d{2}/)||path.match(/\d{4}-\d{2}-\d{2}/)||[today()])[0];$("slug").value=path.split("/").pop().replace(/^\d{4}-\d{2}-\d{2}-/,"").replace(/\.(md|markdown|html?)$/i,"");$("description").value=scalar(y,"description");$("categories").value=listVal(y,"categories");$("tags").value=listVal(y,"tags");$("featured").value=scalar(y,"image")||scalar(y,"featured_image");$("extra").value=splitExtra(y);$("content").value=p.body;$("deleteBtn").classList.remove("hidden");updatePreview();hide($("listNotice"));showEditor();if(previewOnly)$("preview").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){notice($("listNotice"),e.message,"error")}}
+function yamlQ(s){return '"'+String(s||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")+'"'}
+function yamlArr(s){return "["+s.split(",").map(x=>x.trim()).filter(Boolean).map(yamlQ).join(", ")+"]"}
+function buildRaw(){const title=$("title").value.trim(),date=$("date").value,slug=slugify($("slug").value||title);if(!title||!date||!slug)throw Error("Title, date and slug are required.");let y=knownOnly(originalYaml);if(!currentPath)y="layout: post\n";for(const [k,v] of [["title",yamlQ(title)],["date",yamlQ(date+" 12:00:00 +0500")],["categories",yamlArr($("categories").value)],["tags",yamlArr($("tags").value)]])y=setYaml(y,k,v);if($("description").value.trim())y=setYaml(y,"description",yamlQ($("description").value.trim()));else y=y.replace(/^description:.*(?:\r?\n)?/m,"");if($("featured").value.trim())y=setYaml(y,"image",yamlQ($("featured").value.trim()));const extra=$("extra").value.trim();if(extra)y+="\n"+extra+"\n";const body=$("content").value;const ext=currentPath?(currentPath.match(/\.(md|markdown|html?)$/i)||["",".md"])[0]:".md";return {path:"_posts/"+date+"-"+slug+ext,raw:"---\n"+y.trim()+"\n---\n\n"+body.replace(/\s+$/,"")+"\n"}}
+async function writeFile(path,raw,sha,message){const body={message,content:encodeContent(raw),branch:BRANCH};if(sha)body.sha=sha;return api(`/repos/${OWNER}/${REPO}/contents/${filePath(path)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}
+async function save(){const btn=$("saveBtn");btn.disabled=true;btn.innerHTML='<span class="loading"><span class="spinner"></span>Saving…</span>';try{const {path,raw}=buildRaw();if(currentPath&&path!==currentPath){const old=await api(`/repos/${OWNER}/${REPO}/contents/${filePath(currentPath)}?ref=${BRANCH}`);await writeFile(path,raw,null,"Create article "+path);await api(`/repos/${OWNER}/${REPO}/contents/${filePath(currentPath)}`,{method:"DELETE",body:JSON.stringify({message:"Rename article "+currentPath,sha:old.sha,branch:BRANCH})});notice($("editorNotice"),"Article saved and filename updated on GitHub.","ok")}else{await writeFile(path,raw,currentSha,currentPath?"Update "+path:"Create "+path);notice($("editorNotice"),"Successfully saved to GitHub: "+path,"ok")}await loadPosts();currentPath=path;const f=await api(`/repos/${OWNER}/${REPO}/contents/${filePath(path)}?ref=${BRANCH}`);currentSha=f.sha;originalYaml=parseFront(raw).yaml}catch(e){notice($("editorNotice"),"Save failed: "+e.message,"error")}finally{btn.disabled=false;btn.textContent="Save to GitHub"}}
+async function deletePath(path){if(!confirm("Permanently delete this article from the main branch?\n\n"+path))return;try{const f=await api(`/repos/${OWNER}/${REPO}/contents/${filePath(path)}?ref=${BRANCH}`);await api(`/repos/${OWNER}/${REPO}/contents/${filePath(path)}`,{method:"DELETE",body:JSON.stringify({message:"Delete "+path,sha:f.sha,branch:BRANCH})});if(currentPath===path)clearEditor();await loadPosts();notice($("listNotice"),"Article deleted from GitHub.","ok")}catch(e){notice($("listNotice"),"Delete failed: "+e.message,"error")}}
+function updatePreview(){$("preview").innerHTML=renderMarkdown($("content").value||"");}
+function insertAt(text){const el=$("content"),a=el.selectionStart,b=el.selectionEnd;el.setRangeText(text,a,b,"end");el.focus()}
+document.querySelectorAll("[data-wrap]").forEach(b=>b.onclick=()=>{const el=$("content"),a=el.selectionStart,bx=el.selectionEnd,sel=el.value.slice(a,bx)||"text",mark=b.dataset.wrap;insertAt(mark==="["?"["+sel+"](https://example.com)":mark+sel+mark);});
+document.querySelectorAll("[data-prefix]").forEach(b=>b.onclick=()=>insertAt(b.dataset.prefix+($("content").value.slice($("content").selectionStart,$("content").selectionEnd)||"List item")));
+$("insertImage").onclick=()=>{const u=prompt("Image URL (use the uploaded image URL):");if(u)insertAt("![Image description]("+u+")")};
+$("insertYoutube").onclick=()=>{const u=prompt("Paste a YouTube video URL:");if(!u)return;try{const x=new URL(u);let id=x.hostname==="youtu.be"?x.pathname.slice(1):x.searchParams.get("v")||x.pathname.split("/").filter(Boolean).pop();if(!/^[\w-]{11}$/.test(id))throw 0;insertAt('\n\n<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube video" loading="lazy" allowfullscreen></iframe>\n\n')}catch{notice($("editorNotice"),"That does not look like a valid YouTube URL.","error")}};
+$("imageFile").onchange=()=>{const f=$("imageFile").files[0];if(!f){$("imagePreview").classList.add("hidden");return}if(f.size>1024*1024){notice($("editorNotice"),"Choose an image smaller than 1 MB for reliable GitHub Contents API uploads.","error");$("imageFile").value="";return}const u=URL.createObjectURL(f);$("imagePreview").src=u;$("imagePreview").classList.remove("hidden")};
+async function uploadImage(){const f=$("imageFile").files[0];if(!f){notice($("editorNotice"),"Choose an image first.","error");return}const btn=$("uploadBtn");btn.disabled=true;try{const date=$("date").value||today(),ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"})[f.type];if(!ext)throw Error("Supported formats: JPG, PNG, WebP and GIF.");const name=slugify(f.name.replace(/\.[^.]+$/,""))||"image";const path=`assets/uploads/${date.slice(0,4)}/${date.slice(5,7)}/${name}-${Date.now().toString(36)}.${ext}`;const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(Error("Could not read image"));r.readAsDataURL(f)});await api(`/repos/${OWNER}/${REPO}/contents/${filePath(path)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Upload image "+path,content:b64,branch:BRANCH})});const url="/"+path;$("featured").value=url;$("uploadResult").textContent="Uploaded: "+url;insertAt("![ "+f.name+" ]("+url+")");notice($("editorNotice"),"Image uploaded. Its URL was added to the featured image field and inserted into the article.","ok")}catch(e){notice($("editorNotice"),"Image upload failed: "+e.message,"error")}finally{btn.disabled=false}}
+$("uploadBtn").onclick=uploadImage;$("saveBtn").onclick=save;$("previewBtn").onclick=updatePreview;$("clearBtn").onclick=()=>{if(confirm("Clear all editor fields?"))clearEditor()};$("newBtn").onclick=clearEditor;$("navCreate").onclick=clearEditor;$("navPosts").onclick=showDashboard;$("backBtn").onclick=showDashboard;$("refreshBtn").onclick=loadPosts;$("search").oninput=renderPosts;$("categoryFilter").onchange=renderPosts;$("sortBy").onchange=renderPosts;$("title").oninput=()=>{if(!currentPath)$("slug").value=slugify($("title").value)};
+function logout(){token="";try{localStorage.removeItem("deviceprice_github_pat")}catch{}$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("logout").classList.add("hidden");$("token").value="";posts=[];drafts=[]}
+async function connect(t,remember){token=t;try{await api(`/repos/${OWNER}/${REPO}`);if(remember)localStorage.setItem("deviceprice_github_pat",t);else localStorage.removeItem("deviceprice_github_pat");$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logout").classList.remove("hidden");await loadPosts()}catch(e){token="";notice($("loginNotice"),e.message,"error")}}
+$("loginBtn").onclick=async()=>{const t=$("token").value.trim();if(!t){notice($("loginNotice"),"Enter a GitHub Personal Access Token.","error");return}const b=$("loginBtn");b.disabled=true;b.textContent="Connecting…";await connect(t,$("remember").checked);b.disabled=false;b.textContent="Connect to GitHub"};
+$("logout").onclick=logout;
+try{const saved=localStorage.getItem("deviceprice_github_pat");if(saved){$("token").value=saved;$("remember").checked=true;connect(saved,true)}}catch{}
 })();
-</script>
-</body></html>
+</script></body></html>
