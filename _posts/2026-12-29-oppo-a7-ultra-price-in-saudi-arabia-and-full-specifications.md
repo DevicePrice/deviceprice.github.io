@@ -13,13 +13,13 @@ The OPPO A7 Ultra (2027) is a smartphone name that mobile enthusiasts may be sea
 
 Note: The OPPO A7 Ultra's official market availability and specifications should be verified through OPPO's official announcements. Any unconfirmed information should be treated as a prediction rather than an official specification.
 
-<div class="youtube-container">
+<div style="width:100%; aspect-ratio:16/9; position:relative; overflow:hidden; border-radius:10px;">
   <iframe
     src="https://www.youtube-nocookie.com/embed/1ss3DWotRTU"
     title="YouTube video player"
     loading="lazy"
+    style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
     allowfullscreen>
   </iframe>
 </div>
